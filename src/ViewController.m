@@ -30,10 +30,10 @@ typedef NS_ENUM(NSInteger, ScreenMode) {
 @property (nonatomic, assign) NSInteger currentTrackIndex;
 @property (nonatomic, strong) NSArray<MPMediaItem *> *allSongs;
 @property (nonatomic, strong) NSArray<MPMediaPlaylist *> *playlists;
+@property (nonatomic, strong) MPMediaPlaylist *selectedPlaylist;
 
 // Data & State
 @property (nonatomic, assign) ScreenMode currentScreen;
-@property (nonatomic, strong) NSMutableArray<ScreenModeObject *> *dummy;
 @property (nonatomic, strong) NSMutableArray<NSNumber *> *navStack;
 @property (nonatomic, strong) NSMutableArray<NSString *> *menuOrder;
 @property (nonatomic, assign) BOOL isEditingMenu;
