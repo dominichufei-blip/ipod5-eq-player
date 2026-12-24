@@ -1,0 +1,29 @@
+name: Build iPod5 EQ IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-12
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Compile Objective-C app (iOS 9.0 / armv7)
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          mkdir -p Payload/iPodEQ.app
+          clang -arch armv7 -isysroot "$SDK" -miphoneos-version-min=9.0 -fobjc-arc \
+            src/main.m src/AppDelegate.m src/ViewController.m \
+            -framework UIKit -framework Foundation -framework AVFoundation -framework MediaPlayer \
+            -o Payload/iPodEQ.app/iPodEQ
+          cp Info.plist Payload/iPodEQ.app/Info.plist
+          zip -r iPodEQPlayer.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: iPodEQPlayer-ipa
+          path: iPodEQPlayer.ipa
